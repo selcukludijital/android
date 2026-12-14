@@ -8,8 +8,8 @@ plugins {
 val releaseKeystorePath = System.getenv("KEYSTORE_FILE") ?: ""
 val hasReleaseKeystore = releaseKeystorePath.isNotBlank() && File(releaseKeystorePath).exists()
 
-val appVersionCode = (project.findProperty("appVersionCode") as String?)?.toIntOrNull() ?: 3
-val appVersionName = (project.findProperty("appVersionName") as String?) ?: "2.0.0"
+val appVersionCode = (project.findProperty("appVersionCode") as String?)?.toIntOrNull() ?: 4
+val appVersionName = (project.findProperty("appVersionName") as String?) ?: "2.0.1"
 
 android {
     namespace = "com.selcukluakademi.app"

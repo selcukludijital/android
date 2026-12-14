@@ -83,7 +83,10 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:host="selcuklu-akademi.github.io"
+                    android:host="selcukludijital.com"
+                    android:scheme="https" />
+                <data
+                    android:host="www.selcukludijital.com"
                     android:scheme="https" />
             </intent-filter>
         </activity>

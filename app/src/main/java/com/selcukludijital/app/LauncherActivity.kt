@@ -1,11 +1,11 @@
-package com.selcukluakademi.app
+package com.selcukludijital.app
 
 import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
 
 /**
- * Selçuklu Akademi Resmi TWA (Trusted Web Activity) Başlatıcısı.
+ * Selçuklu Dijital Resmi TWA (Trusted Web Activity) Başlatıcısı.
  * WebView yerine doğrudan telefonun tam Google Chrome motorunu adres çubuğu olmadan,
  * tam ekran, 120Hz hızda ve tam çevrimdışı PWA desteğiyle çalıştırır.
  */

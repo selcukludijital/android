@@ -1,4 +1,4 @@
-name: Selçuklu Akademi Android APK / AAB Derle
+name: Selçuklu Dijital Android APK / AAB Derle
 
 on:
   push:
@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       version_name:
-        description: "Uygulama sürüm adı (örn: 2.0.1)"
+        description: "Uygulama sürüm adı (örn: 2.1.0)"
         required: false
-        default: "2.0.1"
+        default: "2.1.0"
         type: string
       version_code:
         description: "Sürüm numarası (her Play Store güncellemesinde +1 artırılır)"
         required: false
-        default: "4"
+        default: "5"
         type: string
       build_playstore_aab:
         description: "Google Play Store için .aab paketi de üret"
@@ -61,32 +61,32 @@ jobs:
 
       - name: TWA APK Derle (Release)
         run: |
-          VER_NAME="${{ inputs.version_name || '2.0.1' }}"
-          VER_CODE="${{ inputs.version_code || '4' }}"
+          VER_NAME="${{ inputs.version_name || '2.1.0' }}"
+          VER_CODE="${{ inputs.version_code || '5' }}"
           gradle assembleRelease -PappVersionName="$VER_NAME" -PappVersionCode="$VER_CODE"
           APK_FILE=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
-          cp "$APK_FILE" "SelcukluAkademi-v${VER_NAME}.apk"
+          cp "$APK_FILE" "SelcukluDijital-v${VER_NAME}.apk"
 
       - name: Play Store AAB Derle (İsteğe bağlı)
         if: ${{ inputs.build_playstore_aab == true }}
         run: |
-          VER_NAME="${{ inputs.version_name || '2.0.1' }}"
-          VER_CODE="${{ inputs.version_code || '4' }}"
+          VER_NAME="${{ inputs.version_name || '2.1.0' }}"
+          VER_CODE="${{ inputs.version_code || '5' }}"
           gradle bundleRelease -PappVersionName="$VER_NAME" -PappVersionCode="$VER_CODE"
           AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
-          cp "$AAB_FILE" "SelcukluAkademi-v${VER_NAME}.aab"
+          cp "$AAB_FILE" "SelcukluDijital-v${VER_NAME}.aab"
 
       - name: APK Dosyasını Yükle
         uses: actions/upload-artifact@v4
         with:
-          name: SelcukluAkademi-APK-v${{ inputs.version_name || '2.0.1' }}
-          path: SelcukluAkademi-v*.apk
+          name: SelcukluDijital-APK-v${{ inputs.version_name || '2.1.0' }}
+          path: SelcukluDijital-v*.apk
           retention-days: 30
 
       - name: Play Store AAB Dosyasını Yükle (İsteğe bağlı)
         if: ${{ inputs.build_playstore_aab == true }}
         uses: actions/upload-artifact@v4
         with:
-          name: SelcukluAkademi-PlayStore-AAB-v${{ inputs.version_name || '2.0.1' }}
-          path: SelcukluAkademi-v*.aab
+          name: SelcukluDijital-PlayStore-AAB-v${{ inputs.version_name || '2.1.0' }}
+          path: SelcukluDijital-v*.aab
           retention-days: 30

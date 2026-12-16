@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SelcukluAkademi" parent="android:Theme.Translucent.NoTitleBar">
+    <style name="Theme.SelcukluDijital" parent="android:Theme.Translucent.NoTitleBar">
         <item name="android:windowBackground">@color/brand_primary</item>
         <item name="android:statusBarColor">@color/brand_primary</item>
         <item name="android:navigationBarColor">@color/brand_primary_dark</item>

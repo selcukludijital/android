@@ -1,2 +1,2 @@
 -keep class com.google.androidbrowserhelper.** { *; }
--keep class com.selcukluakademi.app.** { *; }
+-keep class com.selcukludijital.app.** { *; }

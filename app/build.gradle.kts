@@ -8,15 +8,15 @@ plugins {
 val releaseKeystorePath = System.getenv("KEYSTORE_FILE") ?: ""
 val hasReleaseKeystore = releaseKeystorePath.isNotBlank() && File(releaseKeystorePath).exists()
 
-val appVersionCode = (project.findProperty("appVersionCode") as String?)?.toIntOrNull() ?: 4
-val appVersionName = (project.findProperty("appVersionName") as String?) ?: "2.0.1"
+val appVersionCode = (project.findProperty("appVersionCode") as String?)?.toIntOrNull() ?: 5
+val appVersionName = (project.findProperty("appVersionName") as String?) ?: "2.1.0"
 
 android {
-    namespace = "com.selcukluakademi.app"
+    namespace = "com.selcukludijital.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.selcukluakademi.app"
+        applicationId = "com.selcukludijital.app"
         minSdk = 24
         targetSdk = 35
         versionCode = appVersionCode
